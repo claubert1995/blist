@@ -43,10 +43,13 @@ cd src
 zig run main.zig -- list /path/to/directory
 
 # Filter items in a directory
-zig run main.zig -- filter /path/to/directory
+zig run main.zig -- filter extension_file /path/to/directory
 
 # Count total items in a directory
 zig run main.zig -- count /path/to/directory
+
+# Count total items in a directory
+zig run main.zig -- help
 ```
 
 ### Build a standalone executable
@@ -59,7 +62,9 @@ zig build-exe main.zig -femit-bin=../bin/blist
 
 ../bin/blist list /path/to/directory
 ../bin/blist filter /path/to/directory
+../bin/blist filter extension_file /path/to/directory
 ../bin/blist count /path/to/directory
+../bin/blist help
 ```
 
 ## Key Zig Concepts Practiced
