@@ -24,17 +24,27 @@ pub fn main(init: std.process.Init) !void {
     defer list.deinit(gpa);
     //==================================================================
     //loop folder
-    try arg.work(list_argument, dir, io, &list, gpa);
+    if (std.mem.eql(u8, list_argument.getLast(), "help") != true) {
+        try arg.work(list_argument, dir, io, &list, gpa);
+    }
+
+    //std.debug.print("{}\n", .{std.mem.eql(u8, list_argument.getLast(), "help")});
+
+    if (list_argument.items.len < 2) {
+        std.debug.print("Usage : blist <commande> [chemin]\n", .{});
+        return;
+    }
 
     if (std.meta.stringToEnum(ArgumentCommand, list_argument.items[1])) |argu| {
         try switch (argu) {
             .list => list.show_list(init.io),
-            .filter => list.show_list_filter(),
+            .filter => try list.show_list_filter(init.io, &list_argument),
             .count => std.debug.print("{} Elements \n", .{list.get_size()}),
+            .help => try list.help(init.io),
         };
     } else {
         try arg.outline(io, "Commande inconnue : '{s}'. Commandes valides : list, filter, count.\n", .{list_argument.items[1]});
     }
 }
 
-const ArgumentCommand = enum { list, filter, count };
+const ArgumentCommand = enum { list, filter, count, help };

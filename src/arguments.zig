@@ -21,14 +21,13 @@ pub fn get_argument(gpa: std.mem.Allocator, args: std.process.Args) !std.ArrayLi
 
 pub fn work(list_argument: std.ArrayList([]const u8), dir: std.Io.Dir, io: std.Io, list: *arr.Folder, gpa: std.mem.Allocator) !void {
     const chemin = std.mem.trim(u8, list_argument.getLast(), "\r\n");
-
     //open directory and return error if FileNotFound
-    const dos = std.Io.Dir.openDir(dir, io, chemin, .{ .iterate = true }) catch |err| {
-        if (err == error.FileNotFound) {
-            std.debug.print("Fichier introuvable verifier le nom\n", .{});
+    const dos = std.Io.Dir.openDir(dir, io, chemin, .{ .iterate = true }) catch |err| switch (err) {
+        error.FileNotFound, error.NotDir => {
+            std.debug.print("Dossier introuvable ou invalide : '{s}'\n", .{chemin});
             return;
-        }
-        return err;
+        },
+        else => return err,
     };
 
     //close file
