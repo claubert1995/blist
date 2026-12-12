@@ -47,9 +47,15 @@ pub const Folder = struct {
     //function help
     pub fn help(self: Folder, io: std.Io) !void {
         _ = self;
-        try out.outline(io, "USAGE blist [option] [argument]\n\n", .{});
-        try out.outline(io, "blist list [path] -- List all file on folder \n", .{});
-        try out.outline(io, "blist filter [extension] -- List all file by extension\n", .{});
-        try out.outline(io, "blist count [path] -- Count element on folder\n", .{});
+        const help_text =
+            \\USAGE: blist [command] [argument]
+            \\
+            \\list [path]                   -- List all files in a folder
+            \\filter [extension] [path]     -- List all files by extension
+            \\count [path]                  -- Count elements in a folder
+            \\help                          -- Show this help message
+            \\
+        ;
+        try out.outline(io, help_text, .{});
     }
 };
